@@ -16,7 +16,10 @@ Nền tảng bi-a HTML5 hướng tới trải nghiệm chơi online công bằng
 
 - Gameplay Canvas/Phaser đang chạy local trong [assets/src/01phaser.js](./assets/src/01phaser.js).
 - Lớp platform nội bộ nằm tại [assets/src/platform.js](./assets/src/platform.js).
-- Đã loại bỏ các tích hợp quảng cáo, payment, analytics và publisher SDK bên ngoài.
+- Layout web game nằm tại [game.html](./game.html), nhúng gameplay qua iframe.
+- Không mở trực tiếp bằng `file://`: Phaser cần HTTP để tải JSON, bitmap font và audio không bị CORS chặn.
+- Chạy local bằng `./serve-local.sh`, sau đó mở `http://127.0.0.1:8000/game.html`.
+- Các tích hợp quảng cáo, payment, analytics và publisher SDK bên ngoài đã được loại khỏi gameplay hiện tại; vị trí quảng cáo trong layout chỉ là placeholder.
 - Online multiplayer, tài khoản, matchmaking và inventory vẫn là các hạng mục tiếp theo.
 
 ## Công nghệ dự kiến
@@ -105,6 +108,71 @@ Server kiểm tra đúng lượt, giới hạn thông số, mô phỏng/xác nh�
 - Autoscaling theo số connection, room đang hoạt động và CPU.
 - Load test theo từng mốc: 100, 1.000, 10.000 và 100.000 người online.
 
+## Hệ thống rank và mùa giải
+
+Rank hiển thị và MMR matchmaking được tách riêng:
+
+- MMR ẩn dùng để ghép người chơi có kỹ năng tương đương.
+- Rank hiển thị dùng để thể hiện tiến trình và trao thưởng cosmetic.
+- Không có vật phẩm hoặc thanh toán nào làm tăng MMR hay lợi thế gameplay.
+
+### Bậc rank dự kiến
+
+| Rank | MMR |
+|---|---:|
+| Đồng | 0–999 |
+| Bạc | 1.000–1.199 |
+| Vàng | 1.200–1.399 |
+| Bạch Kim | 1.400–1.599 |
+| Kim Cương | 1.600–1.799 |
+| Cao Thủ | 1.800–1.999 |
+| Đại Cao Thủ | 2.000+ |
+
+Mỗi rank có thể chia thành bốn bậc, ví dụ: `Bạc IV → Bạc III → Bạc II → Bạc I → Vàng IV`.
+
+### Tính điểm
+
+- Thắng người có MMR tương đương: khoảng `+20`.
+- Thua người có MMR tương đương: khoảng `-20`.
+- Thắng người mạnh hơn được cộng nhiều hơn.
+- Thua người yếu hơn bị trừ nhiều hơn.
+- Người chơi mới có hệ số điều chỉnh cao hơn trong các trận placement.
+
+Server dùng công thức Elo hoặc hệ thống tương đương để tính kết quả. Client không được tự gửi hoặc tự sửa MMR.
+
+### Placement và matchmaking
+
+- Người chơi mới có khoảng 10 trận placement.
+- MMR placement có hệ số lớn để nhanh chóng tìm đúng trình độ.
+- Matchmaking ưu tiên MMR, khu vực và ping.
+- Nếu chờ lâu, server mở rộng khoảng MMR theo từng bước.
+- Người chơi mới có dấu hiệu vượt trội sẽ được điều chỉnh MMR nhanh hơn để hạn chế smurf.
+
+### Mùa giải
+
+- Mỗi năm có 2–3 mùa giải.
+- Mỗi mùa kéo dài khoảng 4–6 tháng tùy lịch vận hành.
+- Cuối mùa dùng reset mềm, không xóa hoàn toàn kỹ năng của người chơi.
+- Ví dụ người có MMR 1.800 có thể được đưa về khoảng 1.500–1.600 ở mùa mới.
+- Lưu lại rank cao nhất, lịch sử trận và thành tích của từng mùa.
+- Phần thưởng mùa giải là skin, avatar, hiệu ứng hoặc danh hiệu cosmetic.
+- Mùa mới có thể yêu cầu một số trận placement lại để cập nhật MMR.
+
+### Bảng xếp hạng
+
+- PostgreSQL lưu MMR, rank, season và lịch sử lâu dài.
+- Redis Sorted Set dùng cho bảng xếp hạng realtime.
+- Chỉ cập nhật người chơi liên quan sau mỗi trận, không tính lại toàn bộ bảng.
+- Top ranking có thể cache trong vài giây để giảm tải database.
+
+### Công bằng và chống gian lận
+
+- Server xác nhận thắng/thua, MMR và phần thưởng.
+- Mỗi cú đánh có sequence/nonce và được kiểm tra đúng lượt.
+- Không cho client tự gửi winner, score hoặc inventory.
+- Theo dõi win rate bất thường, farm điểm và nhiều tài khoản guest.
+- Rank và phần thưởng không được ảnh hưởng đến lực, spin, độ chính xác hoặc vật lý.
+
 ## Chiến lược tối ưu chi phí hạ tầng
 
 - Dùng WebSocket cho sự kiện lượt đánh, không stream vị trí bóng mỗi frame.
@@ -134,9 +202,20 @@ matches
 - player1_id
 - player2_id
 - winner_id
+- season_id
+- mmr_change_player1
+- mmr_change_player2
 - status
 - started_at
 - ended_at
+
+rank_history
+- user_id
+- season_id
+- mmr
+- rank
+- peak_rank
+- updated_at
 
 inventory
 - user_id
