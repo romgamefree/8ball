@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+   <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+   <meta content="utf-8" http-equiv="encoding">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+   <meta name="robots" content="noindex">
+   <title>8 Ball Billiards Classic game</title>
+
+   <style>
+      html, body {
+         width: 100%;
+         height: 100%;
+         margin: 0;
+         overflow: hidden;
+         background: #000000;
+      }
+
+      #mygame {
+         width: 100%;
+         height: 100%;
+         overflow: hidden;
+      }
+   </style>
+
+   <script>
+      // Phaser 2/Pixi frequently reads pixels from 2D canvases. Tell the
+      // browser up front so it can choose the readback-optimized path.
+      (function () {
+         var originalGetContext = HTMLCanvasElement.prototype.getContext;
+         HTMLCanvasElement.prototype.getContext = function (type, options) {
+            if (type === "2d") {
+               options = Object.assign({}, options || {}, { willReadFrequently: true });
+            }
+            return originalGetContext.call(this, type, options);
+         };
+      }());
+   </script>
+
+   <script src="assets/src/platform.js"></script>
+   <script src="assets/src/01phaser.js"></script>
+</head>
+
+<body>
+  <div id="mygame"></div>
+  <noscript>JavaScript is required to play this game. Enable it in your browser and reload the page.</noscript>
+</body>
+
+</html>

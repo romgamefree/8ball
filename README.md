@@ -16,9 +16,9 @@ Nền tảng bi-a HTML5 hướng tới trải nghiệm chơi online công bằng
 
 - Gameplay Canvas/Phaser đang chạy local trong [assets/src/01phaser.js](./assets/src/01phaser.js).
 - Lớp platform nội bộ nằm tại [assets/src/platform.js](./assets/src/platform.js).
-- Layout web game nằm tại [game.html](./game.html), nhúng gameplay qua iframe.
+- Trang chính nằm tại [index.html](./index.html), nhúng gameplay từ [play.html](./play.html) qua iframe.
 - Không mở trực tiếp bằng `file://`: Phaser cần HTTP để tải JSON, bitmap font và audio không bị CORS chặn.
-- Chạy local bằng `./serve-local.sh`, sau đó mở `http://127.0.0.1:8000/game.html`.
+- Chạy local bằng `./serve-local.sh`, sau đó mở `http://127.0.0.1:8000/`.
 - Các tích hợp quảng cáo, payment, analytics và publisher SDK bên ngoài đã được loại khỏi gameplay hiện tại; vị trí quảng cáo trong layout chỉ là placeholder.
 - Online multiplayer, tài khoản, matchmaking và inventory vẫn là các hạng mục tiếp theo.
 
