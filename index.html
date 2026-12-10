@@ -4,21 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Play free 8-ball pool in your browser. Aim, adjust your power and learn the basics of solids, stripes and fouls.">
-  <link rel="canonical" href="./">
+  <link rel="canonical" href="https://8ball-3b7.pages.dev/">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://8ball-3b7.pages.dev/">
   <meta property="og:title" content="8 Ball Billiards Classic">
   <meta property="og:description" content="Play 8-ball in your browser and learn the basics of aiming, fouls and clearing the table.">
-  <meta property="og:image" content="assets/img/8BallBilliardsClassicTeaser.jpg">
+  <meta property="og:image" content="https://8ball-3b7.pages.dev/assets/img/8BallBilliardsClassicTeaser.jpg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="8 Ball Billiards Classic">
   <meta name="twitter:description" content="Play 8-ball in your browser and learn the basics of the game.">
-  <meta name="twitter:image" content="assets/img/8BallBilliardsClassicTeaser.jpg">
+  <meta name="twitter:image" content="https://8ball-3b7.pages.dev/assets/img/8BallBilliardsClassicTeaser.jpg">
   <title>Play 8 Ball Pool Online Free | 8 Ball Billiards Classic</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": ["VideoGame", "WebApplication"],
     "name": "8 Ball Billiards Classic",
+    "url": "https://8ball-3b7.pages.dev/",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Any modern web browser",
     "description": "A free browser-based 8-ball billiards game.",
@@ -272,6 +274,11 @@
     .tips h3 { margin: 0 0 8px; color: var(--text); }
     .tips ul { margin: 0; padding-left: 20px; }
     .tips li + li { margin-top: 8px; }
+    .controls-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 28px; }
+    .controls-card { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .controls-card h3 { color: var(--text); margin: 0 0 8px; }
+    .controls-card img { display: block; width: 100%; max-width: 393px; height: 150px; object-fit: contain; margin: 12px auto; }
+    .controls-card p { margin-bottom: 0; }
 
     .site-footer {
       width: 100%;
@@ -300,6 +307,7 @@
       .footer-links { gap: 8px; }
       .guide-intro { grid-template-columns: minmax(0, 1fr) 82px; gap: 12px; }
       .guide-grid { grid-template-columns: 1fr; }
+      .controls-grid { grid-template-columns: 1fr; }
       .game-card { height: 55vh; }
     }
   </style>
@@ -365,10 +373,25 @@
             <li>Check the in-game help for the controls, fouls and win conditions used by this version.</li>
           </ul>
         </div>
+        <h2>Controls and game modes</h2>
+        <p>Choose a game against the computer or a local two-player game from the game menu. Local two-player means taking turns on the same device; this version does not provide online matchmaking.</p>
+        <div class="controls-grid">
+          <article class="controls-card">
+            <h3>Mouse</h3>
+            <img src="assets/img/helpMouse.png" alt="Game control illustration showing mouse aiming and a shot" loading="lazy" width="393" height="165">
+            <p>Move the mouse to aim, then use the mouse button to set and release your shot. Follow the illustrated help in the game for the exact sequence.</p>
+          </article>
+          <article class="controls-card">
+            <h3>Touchscreen</h3>
+            <img src="assets/img/helpTouch.png" alt="Game control illustration showing touch aiming and the power meter" loading="lazy" width="495" height="197">
+            <p>Move your finger to aim, then use the on-screen power meter to set the shot. Release to strike. Rotate your device if you need a larger view of the table.</p>
+          </article>
+        </div>
       </section>
       <section id="about">
         <h2>About this game</h2>
-        <p>This browser-based billiards game lets you practice 8-ball without a download. The current version runs locally in your browser and does not include online accounts or real-money transactions.</p>
+        <p>This is a free, independently maintained browser game. An individual developer adapted an existing game source and made fixes; this site does not claim to be the original developer or an official publisher. The original source and rights to the game code, name and artwork have not yet been verified.</p>
+        <p>The game runs in your browser and does not include online accounts or real-money transactions. No public contact method is currently listed.</p>
         <p>If the game does not load, check that JavaScript is enabled and reload the page. On a phone, rotating your device may give you a larger view of the table. The help button in the game provides its own instructions.</p>
       </section>
       <section aria-labelledby="questions-title">
@@ -383,6 +406,7 @@
       <section id="privacy">
         <h2>Privacy</h2>
         <p>The game uses browser local storage to save game settings and progress on your device. You can clear this data through your browser settings.</p>
+        <p>This site is hosted on Cloudflare Pages. Cloudflare processes requests to deliver and protect the site and may process technical information such as IP addresses and request data. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a> for more information.</p>
       </section>
       <section id="terms">
         <h2>Terms of use</h2>

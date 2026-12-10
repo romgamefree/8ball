@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://8ball-3b7.pages.dev/sitemap.xml
